@@ -1,11 +1,15 @@
 import streamlit as st
 import joblib
 import pandas as pd
+import os
+
 st.set_page_config(
     page_title="Loan Approval App",
     page_icon="🏦"
 )
-model=joblib.load('loan_model.pkl')
+
+model = joblib.load(os.path.join(os.path.dirname(__file__), 'loan_model.pkl'))
+
 st.title("Loan Approval checker")
 st.divider()
 col1,col2=st.columns(2)
